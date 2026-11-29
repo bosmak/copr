@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           designcraft
-Version:        0.21.1
+Version:        0.22.0
 Release:        1%{?dist}
 Summary:        Open-source page layout and publishing app
 License:        MIT OR Apache-2.0
@@ -127,6 +127,9 @@ fi
 %{_datadir}/mime/packages/ai.storyteller.designcraft.xml
 
 %changelog
+* Sun Nov 29 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.22.0-1
+- update to 0.22.0
+
 * Tue Nov 24 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.21.1-1
 - update to 0.21.1
 
