@@ -16,7 +16,7 @@
 %global __provides_exclude ^(libffmpeg|libEGL|libGLESv2|libvk_swiftshader|libvulkan)([.]so.*)?$
 
 Name:           awakened-poe-trade
-Version:        3.30.102
+Version:        3.30.103
 Release:        1%{?dist}
 Summary:        Search the prices of the items of Path of Exile
 License:        MIT AND BSD-3-Clause
@@ -174,6 +174,9 @@ fi
 %{_datadir}/icons/hicolor/1024x1024/apps/awakened-poe-trade.png
 
 %changelog
+* Mon Nov 30 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 3.30.103-1
+- update to 3.30.103
+
 * Thu Nov 19 2026 Gustavo Bosmak <gustavo.bosmak@gmail.com> - 3.30.102-1
 - initial COPR package (built from the upstream AppImage)
 - sha256 of the AppImage:
