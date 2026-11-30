@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           pdfcraft
-Version:        0.22.0
+Version:        0.23.0
 Release:        1%{?dist}
 Summary:        Open-source PDF workbench: read, comment, fill and sign
 License:        MIT OR Apache-2.0
@@ -159,6 +159,9 @@ fi
 %{_datadir}/pdfcraft/models/text-recognition.onnx.LICENCE.txt
 
 %changelog
+* Mon Nov 30 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.23.0-1
+- update to 0.23.0
+
 * Mon Nov 23 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.22.0-1
 - update to 0.22.0
 
