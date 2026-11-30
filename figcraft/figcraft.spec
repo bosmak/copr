@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           figcraft
-Version:        0.18.1
+Version:        0.19.0
 Release:        1%{?dist}
 Summary:        Open-source interface design and prototyping tool
 License:        MIT OR Apache-2.0
@@ -18,9 +18,10 @@ Source0:        https://github.com/storytold/figcraft/releases/download/v%{versi
 # Upstream's checksum list, used in the prep section to verify Source0.
 Source1:        https://github.com/storytold/figcraft/releases/download/v%{version}/SHA256SUMS.txt
 
-# The GUI stack (winit/xkbcommon) is dlopen()ed at runtime, so rpm's
-# automatic ELF dependency detection does not see it. Upstream's own RPM
-# requires these explicitly, so we do the same.
+# Upstream's own RPM requires its libraries explicitly, so we do the
+# same: the sonames it lists are translated into the Fedora packages
+# that provide them. Some of them are loaded with dlopen() at runtime,
+# so rpm's automatic ELF dependency detection does not see them.
 Requires:       libxkbcommon
 Requires:       libxkbcommon-x11
 Requires:       libwayland-client
@@ -64,6 +65,7 @@ rpm2archive -n %{SOURCE0} | tar -xf - -C payload
 install -Dm755 payload/usr/bin/figcraft %{buildroot}%{_bindir}/figcraft
 install -Dm755 payload/usr/bin/figcraft-cli %{buildroot}%{_bindir}/figcraft-cli
 install -Dm644 payload/usr/share/applications/ai.storyteller.figcraft.desktop %{buildroot}%{_datadir}/applications/ai.storyteller.figcraft.desktop
+install -Dm644 payload/usr/share/bash-completion/completions/figcraft-cli %{buildroot}%{_datadir}/bash-completion/completions/figcraft-cli
 install -Dm644 payload/usr/share/doc/figcraft/LICENSE-APACHE %{buildroot}%{_licensedir}/figcraft/LICENSE-APACHE
 install -Dm644 payload/usr/share/doc/figcraft/LICENSE-MIT %{buildroot}%{_licensedir}/figcraft/LICENSE-MIT
 install -Dm644 payload/usr/share/doc/figcraft/NOTICE %{buildroot}%{_licensedir}/figcraft/NOTICE
@@ -97,6 +99,7 @@ install -Dm644 payload/usr/share/doc/figcraft/OFL-shippori-mincho.txt %{buildroo
 install -Dm644 payload/usr/share/doc/figcraft/OFL-source-sans-3.txt %{buildroot}%{_licensedir}/figcraft/OFL-source-sans-3.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-source-serif-4.txt %{buildroot}%{_licensedir}/figcraft/OFL-source-serif-4.txt
 install -Dm644 payload/usr/share/doc/figcraft/README.md %{buildroot}%{_docdir}/figcraft/README.md
+install -Dm644 payload/usr/share/fish/vendor_completions.d/figcraft-cli.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/figcraft-cli.fish
 install -Dm644 payload/usr/share/icons/hicolor/128x128/apps/ai.storyteller.figcraft.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/ai.storyteller.figcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/16x16/apps/ai.storyteller.figcraft.png %{buildroot}%{_datadir}/icons/hicolor/16x16/apps/ai.storyteller.figcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/256x256/apps/ai.storyteller.figcraft.png %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/ai.storyteller.figcraft.png
@@ -105,8 +108,22 @@ install -Dm644 payload/usr/share/icons/hicolor/48x48/apps/ai.storyteller.figcraf
 install -Dm644 payload/usr/share/icons/hicolor/512x512/apps/ai.storyteller.figcraft.png %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/ai.storyteller.figcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/64x64/apps/ai.storyteller.figcraft.png %{buildroot}%{_datadir}/icons/hicolor/64x64/apps/ai.storyteller.figcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/scalable/apps/ai.storyteller.figcraft.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/ai.storyteller.figcraft.svg
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-commands.1 %{buildroot}%{_mandir}/man1/figcraft-cli-commands.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-connect-publish.1 %{buildroot}%{_mandir}/man1/figcraft-cli-connect-publish.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-connect.1 %{buildroot}%{_mandir}/man1/figcraft-cli-connect.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-convert.1 %{buildroot}%{_mandir}/man1/figcraft-cli-convert.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-export.1 %{buildroot}%{_mandir}/man1/figcraft-cli-export.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-info.1 %{buildroot}%{_mandir}/man1/figcraft-cli-info.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-mcp.1 %{buildroot}%{_mandir}/man1/figcraft-cli-mcp.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-perf.1 %{buildroot}%{_mandir}/man1/figcraft-cli-perf.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-plugin-publish.1 %{buildroot}%{_mandir}/man1/figcraft-cli-plugin-publish.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-plugin.1 %{buildroot}%{_mandir}/man1/figcraft-cli-plugin.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-render.1 %{buildroot}%{_mandir}/man1/figcraft-cli-render.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-run.1 %{buildroot}%{_mandir}/man1/figcraft-cli-run.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli.1 %{buildroot}%{_mandir}/man1/figcraft-cli.1
 install -Dm644 payload/usr/share/metainfo/ai.storyteller.figcraft.metainfo.xml %{buildroot}%{_datadir}/metainfo/ai.storyteller.figcraft.metainfo.xml
 install -Dm644 payload/usr/share/mime/packages/ai.storyteller.figcraft.xml %{buildroot}%{_datadir}/mime/packages/ai.storyteller.figcraft.xml
+install -Dm644 payload/usr/share/zsh/site-functions/_figcraft-cli %{buildroot}%{_datadir}/zsh/site-functions/_figcraft-cli
 
 %post
 # Refresh the desktop entry, the MIME database and the icon cache. Every
@@ -141,12 +158,31 @@ fi
 %{_bindir}/figcraft
 %{_bindir}/figcraft-cli
 %{_datadir}/applications/ai.storyteller.figcraft.desktop
+%{_datadir}/bash-completion/completions/figcraft-cli
+%{_datadir}/fish/vendor_completions.d/figcraft-cli.fish
 %{_datadir}/icons/hicolor/*/apps/ai.storyteller.figcraft.png
 %{_datadir}/icons/hicolor/*/apps/ai.storyteller.figcraft.svg
+%{_mandir}/man1/figcraft-cli-commands.1*
+%{_mandir}/man1/figcraft-cli-connect-publish.1*
+%{_mandir}/man1/figcraft-cli-connect.1*
+%{_mandir}/man1/figcraft-cli-convert.1*
+%{_mandir}/man1/figcraft-cli-export.1*
+%{_mandir}/man1/figcraft-cli-info.1*
+%{_mandir}/man1/figcraft-cli-mcp.1*
+%{_mandir}/man1/figcraft-cli-perf.1*
+%{_mandir}/man1/figcraft-cli-plugin-publish.1*
+%{_mandir}/man1/figcraft-cli-plugin.1*
+%{_mandir}/man1/figcraft-cli-render.1*
+%{_mandir}/man1/figcraft-cli-run.1*
+%{_mandir}/man1/figcraft-cli.1*
 %{_datadir}/metainfo/ai.storyteller.figcraft.metainfo.xml
 %{_datadir}/mime/packages/ai.storyteller.figcraft.xml
+%{_datadir}/zsh/site-functions/_figcraft-cli
 
 %changelog
+* Mon Nov 30 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.19.0-1
+- update to 0.19.0
+
 * Thu Nov 12 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.18.1-1
 - update to 0.18.1
 
