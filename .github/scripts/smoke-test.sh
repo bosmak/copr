@@ -187,6 +187,12 @@ for rpm_file in "$pkgs_dir"/*.rpm; do
             # usage without one.
             run orca-slicer --help
             ;;
+        mitcad)
+            # It needs a display to open its window, but it can print
+            # its version without one.
+            run mitcad --version
+            run mitcad-cli --version
+            ;;
         scalpel)
             # It is an Electron application: it needs a display to open
             # its window.

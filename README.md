@@ -18,6 +18,7 @@ My [Fedora COPR packages](https://copr.fedorainfracloud.org/coprs/bosmak/copr/).
 - [lightcraft](lightcraft/) — photo library and raw developer
 - [limusic](limusic/) — desktop client for YouTube Music
 - [limusic-fork](limusic-fork/) — Limusic fork with Chromecast, Google Home and DLNA casting
+- [mitcad](mitcad/) — parametric 3D CAD with a design history
 - [orca-slicer](orca-slicer/) — 3D printing slicer
 - [pdfcraft](pdfcraft/) — PDF reader and editor
 - [photocraft](photocraft/) — image editor (Photoshop-like)
