@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           vectorcraft
-Version:        0.24.1
+Version:        0.25.1
 Release:        1%{?dist}
 Summary:        Open-source vector illustration app
 License:        MIT OR Apache-2.0
@@ -18,9 +18,10 @@ Source0:        https://github.com/storytold/vectorcraft/releases/download/v%{ve
 # Upstream's checksum list, used in the prep section to verify Source0.
 Source1:        https://github.com/storytold/vectorcraft/releases/download/v%{version}/SHA256SUMS.txt
 
-# The GUI stack (winit/xkbcommon) is dlopen()ed at runtime, so rpm's
-# automatic ELF dependency detection does not see it. Upstream's own RPM
-# requires these explicitly, so we do the same.
+# Upstream's own RPM requires its libraries explicitly, so we do the
+# same: the sonames it lists are translated into the Fedora packages
+# that provide them. Some of them are loaded with dlopen() at runtime,
+# so rpm's automatic ELF dependency detection does not see them.
 Requires:       libxkbcommon
 Requires:       (vulkan-loader or mesa-libEGL)
 
@@ -75,6 +76,11 @@ install -Dm644 payload/usr/share/doc/vectorcraft/OFL-noto-sans-symbols.txt %{bui
 install -Dm644 payload/usr/share/doc/vectorcraft/OFL-noto-sans-thai.txt %{buildroot}%{_licensedir}/vectorcraft/OFL-noto-sans-thai.txt
 install -Dm644 payload/usr/share/doc/vectorcraft/OFL-shippori-mincho.txt %{buildroot}%{_licensedir}/vectorcraft/OFL-shippori-mincho.txt
 install -Dm644 payload/usr/share/doc/vectorcraft/README.md %{buildroot}%{_docdir}/vectorcraft/README.md
+install -Dm644 payload/usr/share/doc/vectorcraft/licenses/jpeg-encoder-0.6.1/IJG-NOTICE.txt %{buildroot}%{_licensedir}/vectorcraft/licenses/jpeg-encoder-0.6.1/IJG-NOTICE.txt
+install -Dm644 payload/usr/share/doc/vectorcraft/licenses/jpeg-encoder-0.6.1/LICENSE-APACHE %{buildroot}%{_licensedir}/vectorcraft/licenses/jpeg-encoder-0.6.1/LICENSE-APACHE
+install -Dm644 payload/usr/share/doc/vectorcraft/licenses/jpeg-encoder-0.6.1/LICENSE-MIT %{buildroot}%{_licensedir}/vectorcraft/licenses/jpeg-encoder-0.6.1/LICENSE-MIT
+install -Dm644 payload/usr/share/doc/vectorcraft/licenses/jpeg-encoder-0.6.1/SIMD-NOTICE.txt %{buildroot}%{_licensedir}/vectorcraft/licenses/jpeg-encoder-0.6.1/SIMD-NOTICE.txt
+install -Dm644 payload/usr/share/doc/vectorcraft/licenses/jpeg-encoder-0.6.1/SOURCE.json %{buildroot}%{_licensedir}/vectorcraft/licenses/jpeg-encoder-0.6.1/SOURCE.json
 install -Dm644 payload/usr/share/doc/vectorcraft/licenses/pdf-backend/hayro-cmap/LICENSE-APACHE %{buildroot}%{_licensedir}/vectorcraft/licenses/pdf-backend/hayro-cmap/LICENSE-APACHE
 install -Dm644 payload/usr/share/doc/vectorcraft/licenses/pdf-backend/hayro-cmap/LICENSE-MIT %{buildroot}%{_licensedir}/vectorcraft/licenses/pdf-backend/hayro-cmap/LICENSE-MIT
 install -Dm644 payload/usr/share/doc/vectorcraft/licenses/pdf-backend/hayro-cmap/LICENSE.txt %{buildroot}%{_licensedir}/vectorcraft/licenses/pdf-backend/hayro-cmap/LICENSE.txt
@@ -139,6 +145,9 @@ fi
 %{_datadir}/mime/packages/ai.storyteller.vectorcraft.xml
 
 %changelog
+* Wed Dec 02 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.25.1-1
+- update to 0.25.1
+
 * Thu Nov 12 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.24.1-1
 - update to 0.24.1
 
