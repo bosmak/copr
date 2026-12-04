@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           limusic
-Version:        1.4.1
+Version:        1.5.0
 Release:        1%{?dist}
 Summary:        Desktop client for YouTube Music
 License:        GPL-3.0-or-later
@@ -26,11 +26,11 @@ Source1:        https://raw.githubusercontent.com/SimoHypers/limusic/v%{version}
 # that provide them. Some of them are loaded with dlopen() at runtime,
 # so rpm's automatic ELF dependency detection does not see them.
 Requires:       libappindicator-gtk3
-Requires:       mpv-libs
-Requires:       libssl.so.3
 Requires:       libcrypto.so.3
-Requires:       webkit2gtk4.1
 Requires:       gtk3
+Requires:       libssl.so.3
+Requires:       webkit2gtk4.1
+Requires:       mpv-libs
 
 # Upstream only publishes x86_64 Linux builds.
 ExclusiveArch:  x86_64
@@ -108,6 +108,9 @@ fi
 %{_datadir}/icons/hicolor/*/apps/limusic-app.png
 
 %changelog
+* Fri Dec 04 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 1.5.0-1
+- update to 1.5.0
+
 * Fri Nov 20 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 1.4.1-1
 - update to 1.4.1
 
