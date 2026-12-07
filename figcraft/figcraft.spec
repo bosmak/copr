@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           figcraft
-Version:        0.19.0
+Version:        0.20.0
 Release:        1%{?dist}
 Summary:        Open-source interface design and prototyping tool
 License:        MIT OR Apache-2.0
@@ -112,6 +112,7 @@ install -Dm644 payload/usr/share/man/man1/figcraft-cli-commands.1 %{buildroot}%{
 install -Dm644 payload/usr/share/man/man1/figcraft-cli-connect-publish.1 %{buildroot}%{_mandir}/man1/figcraft-cli-connect-publish.1
 install -Dm644 payload/usr/share/man/man1/figcraft-cli-connect.1 %{buildroot}%{_mandir}/man1/figcraft-cli-connect.1
 install -Dm644 payload/usr/share/man/man1/figcraft-cli-convert.1 %{buildroot}%{_mandir}/man1/figcraft-cli-convert.1
+install -Dm644 payload/usr/share/man/man1/figcraft-cli-diff.1 %{buildroot}%{_mandir}/man1/figcraft-cli-diff.1
 install -Dm644 payload/usr/share/man/man1/figcraft-cli-export.1 %{buildroot}%{_mandir}/man1/figcraft-cli-export.1
 install -Dm644 payload/usr/share/man/man1/figcraft-cli-info.1 %{buildroot}%{_mandir}/man1/figcraft-cli-info.1
 install -Dm644 payload/usr/share/man/man1/figcraft-cli-mcp.1 %{buildroot}%{_mandir}/man1/figcraft-cli-mcp.1
@@ -166,6 +167,7 @@ fi
 %{_mandir}/man1/figcraft-cli-connect-publish.1*
 %{_mandir}/man1/figcraft-cli-connect.1*
 %{_mandir}/man1/figcraft-cli-convert.1*
+%{_mandir}/man1/figcraft-cli-diff.1*
 %{_mandir}/man1/figcraft-cli-export.1*
 %{_mandir}/man1/figcraft-cli-info.1*
 %{_mandir}/man1/figcraft-cli-mcp.1*
@@ -180,6 +182,9 @@ fi
 %{_datadir}/zsh/site-functions/_figcraft-cli
 
 %changelog
+* Mon Dec 07 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.20.0-1
+- update to 0.20.0
+
 * Mon Nov 30 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.19.0-1
 - update to 0.19.0
 
