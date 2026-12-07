@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           solidcraft
-Version:        0.54.1
+Version:        0.57.0
 Release:        1%{?dist}
 Summary:        Open-source parametric 3D CAD application
 License:        MIT OR Apache-2.0
@@ -87,13 +87,45 @@ install -Dm644 payload/usr/share/doc/solidcraft/NOTICE %{buildroot}%{_licensedir
 install -Dm644 payload/usr/share/doc/solidcraft/README.md %{buildroot}%{_docdir}/solidcraft/README.md
 install -Dm644 payload/usr/share/doc/solidcraft/THIRD-PARTY-LICENSES.txt %{buildroot}%{_docdir}/solidcraft/THIRD-PARTY-LICENSES.txt
 install -Dm644 payload/usr/share/icons/hicolor/128x128/apps/io.tangencylabs.solidcraft.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/io.tangencylabs.solidcraft.png
+install -Dm644 payload/usr/share/icons/hicolor/128x128/mimetypes/io.tangencylabs.solidcraft.assembly.png %{buildroot}%{_datadir}/icons/hicolor/128x128/mimetypes/io.tangencylabs.solidcraft.assembly.png
+install -Dm644 payload/usr/share/icons/hicolor/128x128/mimetypes/io.tangencylabs.solidcraft.drawing-template.png %{buildroot}%{_datadir}/icons/hicolor/128x128/mimetypes/io.tangencylabs.solidcraft.drawing-template.png
+install -Dm644 payload/usr/share/icons/hicolor/128x128/mimetypes/io.tangencylabs.solidcraft.drawing.png %{buildroot}%{_datadir}/icons/hicolor/128x128/mimetypes/io.tangencylabs.solidcraft.drawing.png
+install -Dm644 payload/usr/share/icons/hicolor/128x128/mimetypes/io.tangencylabs.solidcraft.part.png %{buildroot}%{_datadir}/icons/hicolor/128x128/mimetypes/io.tangencylabs.solidcraft.part.png
 install -Dm644 payload/usr/share/icons/hicolor/16x16/apps/io.tangencylabs.solidcraft.png %{buildroot}%{_datadir}/icons/hicolor/16x16/apps/io.tangencylabs.solidcraft.png
+install -Dm644 payload/usr/share/icons/hicolor/16x16/mimetypes/io.tangencylabs.solidcraft.assembly.png %{buildroot}%{_datadir}/icons/hicolor/16x16/mimetypes/io.tangencylabs.solidcraft.assembly.png
+install -Dm644 payload/usr/share/icons/hicolor/16x16/mimetypes/io.tangencylabs.solidcraft.drawing-template.png %{buildroot}%{_datadir}/icons/hicolor/16x16/mimetypes/io.tangencylabs.solidcraft.drawing-template.png
+install -Dm644 payload/usr/share/icons/hicolor/16x16/mimetypes/io.tangencylabs.solidcraft.drawing.png %{buildroot}%{_datadir}/icons/hicolor/16x16/mimetypes/io.tangencylabs.solidcraft.drawing.png
+install -Dm644 payload/usr/share/icons/hicolor/16x16/mimetypes/io.tangencylabs.solidcraft.part.png %{buildroot}%{_datadir}/icons/hicolor/16x16/mimetypes/io.tangencylabs.solidcraft.part.png
 install -Dm644 payload/usr/share/icons/hicolor/24x24/apps/io.tangencylabs.solidcraft.png %{buildroot}%{_datadir}/icons/hicolor/24x24/apps/io.tangencylabs.solidcraft.png
+install -Dm644 payload/usr/share/icons/hicolor/24x24/mimetypes/io.tangencylabs.solidcraft.assembly.png %{buildroot}%{_datadir}/icons/hicolor/24x24/mimetypes/io.tangencylabs.solidcraft.assembly.png
+install -Dm644 payload/usr/share/icons/hicolor/24x24/mimetypes/io.tangencylabs.solidcraft.drawing-template.png %{buildroot}%{_datadir}/icons/hicolor/24x24/mimetypes/io.tangencylabs.solidcraft.drawing-template.png
+install -Dm644 payload/usr/share/icons/hicolor/24x24/mimetypes/io.tangencylabs.solidcraft.drawing.png %{buildroot}%{_datadir}/icons/hicolor/24x24/mimetypes/io.tangencylabs.solidcraft.drawing.png
+install -Dm644 payload/usr/share/icons/hicolor/24x24/mimetypes/io.tangencylabs.solidcraft.part.png %{buildroot}%{_datadir}/icons/hicolor/24x24/mimetypes/io.tangencylabs.solidcraft.part.png
 install -Dm644 payload/usr/share/icons/hicolor/256x256/apps/io.tangencylabs.solidcraft.png %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/io.tangencylabs.solidcraft.png
+install -Dm644 payload/usr/share/icons/hicolor/256x256/mimetypes/io.tangencylabs.solidcraft.assembly.png %{buildroot}%{_datadir}/icons/hicolor/256x256/mimetypes/io.tangencylabs.solidcraft.assembly.png
+install -Dm644 payload/usr/share/icons/hicolor/256x256/mimetypes/io.tangencylabs.solidcraft.drawing-template.png %{buildroot}%{_datadir}/icons/hicolor/256x256/mimetypes/io.tangencylabs.solidcraft.drawing-template.png
+install -Dm644 payload/usr/share/icons/hicolor/256x256/mimetypes/io.tangencylabs.solidcraft.drawing.png %{buildroot}%{_datadir}/icons/hicolor/256x256/mimetypes/io.tangencylabs.solidcraft.drawing.png
+install -Dm644 payload/usr/share/icons/hicolor/256x256/mimetypes/io.tangencylabs.solidcraft.part.png %{buildroot}%{_datadir}/icons/hicolor/256x256/mimetypes/io.tangencylabs.solidcraft.part.png
 install -Dm644 payload/usr/share/icons/hicolor/32x32/apps/io.tangencylabs.solidcraft.png %{buildroot}%{_datadir}/icons/hicolor/32x32/apps/io.tangencylabs.solidcraft.png
+install -Dm644 payload/usr/share/icons/hicolor/32x32/mimetypes/io.tangencylabs.solidcraft.assembly.png %{buildroot}%{_datadir}/icons/hicolor/32x32/mimetypes/io.tangencylabs.solidcraft.assembly.png
+install -Dm644 payload/usr/share/icons/hicolor/32x32/mimetypes/io.tangencylabs.solidcraft.drawing-template.png %{buildroot}%{_datadir}/icons/hicolor/32x32/mimetypes/io.tangencylabs.solidcraft.drawing-template.png
+install -Dm644 payload/usr/share/icons/hicolor/32x32/mimetypes/io.tangencylabs.solidcraft.drawing.png %{buildroot}%{_datadir}/icons/hicolor/32x32/mimetypes/io.tangencylabs.solidcraft.drawing.png
+install -Dm644 payload/usr/share/icons/hicolor/32x32/mimetypes/io.tangencylabs.solidcraft.part.png %{buildroot}%{_datadir}/icons/hicolor/32x32/mimetypes/io.tangencylabs.solidcraft.part.png
 install -Dm644 payload/usr/share/icons/hicolor/48x48/apps/io.tangencylabs.solidcraft.png %{buildroot}%{_datadir}/icons/hicolor/48x48/apps/io.tangencylabs.solidcraft.png
+install -Dm644 payload/usr/share/icons/hicolor/48x48/mimetypes/io.tangencylabs.solidcraft.assembly.png %{buildroot}%{_datadir}/icons/hicolor/48x48/mimetypes/io.tangencylabs.solidcraft.assembly.png
+install -Dm644 payload/usr/share/icons/hicolor/48x48/mimetypes/io.tangencylabs.solidcraft.drawing-template.png %{buildroot}%{_datadir}/icons/hicolor/48x48/mimetypes/io.tangencylabs.solidcraft.drawing-template.png
+install -Dm644 payload/usr/share/icons/hicolor/48x48/mimetypes/io.tangencylabs.solidcraft.drawing.png %{buildroot}%{_datadir}/icons/hicolor/48x48/mimetypes/io.tangencylabs.solidcraft.drawing.png
+install -Dm644 payload/usr/share/icons/hicolor/48x48/mimetypes/io.tangencylabs.solidcraft.part.png %{buildroot}%{_datadir}/icons/hicolor/48x48/mimetypes/io.tangencylabs.solidcraft.part.png
 install -Dm644 payload/usr/share/icons/hicolor/512x512/apps/io.tangencylabs.solidcraft.png %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/io.tangencylabs.solidcraft.png
+install -Dm644 payload/usr/share/icons/hicolor/512x512/mimetypes/io.tangencylabs.solidcraft.assembly.png %{buildroot}%{_datadir}/icons/hicolor/512x512/mimetypes/io.tangencylabs.solidcraft.assembly.png
+install -Dm644 payload/usr/share/icons/hicolor/512x512/mimetypes/io.tangencylabs.solidcraft.drawing-template.png %{buildroot}%{_datadir}/icons/hicolor/512x512/mimetypes/io.tangencylabs.solidcraft.drawing-template.png
+install -Dm644 payload/usr/share/icons/hicolor/512x512/mimetypes/io.tangencylabs.solidcraft.drawing.png %{buildroot}%{_datadir}/icons/hicolor/512x512/mimetypes/io.tangencylabs.solidcraft.drawing.png
+install -Dm644 payload/usr/share/icons/hicolor/512x512/mimetypes/io.tangencylabs.solidcraft.part.png %{buildroot}%{_datadir}/icons/hicolor/512x512/mimetypes/io.tangencylabs.solidcraft.part.png
 install -Dm644 payload/usr/share/icons/hicolor/64x64/apps/io.tangencylabs.solidcraft.png %{buildroot}%{_datadir}/icons/hicolor/64x64/apps/io.tangencylabs.solidcraft.png
+install -Dm644 payload/usr/share/icons/hicolor/64x64/mimetypes/io.tangencylabs.solidcraft.assembly.png %{buildroot}%{_datadir}/icons/hicolor/64x64/mimetypes/io.tangencylabs.solidcraft.assembly.png
+install -Dm644 payload/usr/share/icons/hicolor/64x64/mimetypes/io.tangencylabs.solidcraft.drawing-template.png %{buildroot}%{_datadir}/icons/hicolor/64x64/mimetypes/io.tangencylabs.solidcraft.drawing-template.png
+install -Dm644 payload/usr/share/icons/hicolor/64x64/mimetypes/io.tangencylabs.solidcraft.drawing.png %{buildroot}%{_datadir}/icons/hicolor/64x64/mimetypes/io.tangencylabs.solidcraft.drawing.png
+install -Dm644 payload/usr/share/icons/hicolor/64x64/mimetypes/io.tangencylabs.solidcraft.part.png %{buildroot}%{_datadir}/icons/hicolor/64x64/mimetypes/io.tangencylabs.solidcraft.part.png
 install -Dm644 payload/usr/share/metainfo/io.tangencylabs.solidcraft.metainfo.xml %{buildroot}%{_datadir}/metainfo/io.tangencylabs.solidcraft.metainfo.xml
 install -Dm644 payload/usr/share/mime/packages/io.tangencylabs.solidcraft.xml %{buildroot}%{_datadir}/mime/packages/io.tangencylabs.solidcraft.xml
 
@@ -132,10 +164,17 @@ fi
 %{_datadir}/applications/io.tangencylabs.solidcraft.desktop
 %{_datadir}/applications/io.tangencylabs.solidcraft.workshop-links.desktop
 %{_datadir}/icons/hicolor/*/apps/io.tangencylabs.solidcraft.png
+%{_datadir}/icons/hicolor/*/apps/io.tangencylabs.solidcraft.assembly.png
+%{_datadir}/icons/hicolor/*/apps/io.tangencylabs.solidcraft.drawing-template.png
+%{_datadir}/icons/hicolor/*/apps/io.tangencylabs.solidcraft.drawing.png
+%{_datadir}/icons/hicolor/*/apps/io.tangencylabs.solidcraft.part.png
 %{_datadir}/metainfo/io.tangencylabs.solidcraft.metainfo.xml
 %{_datadir}/mime/packages/io.tangencylabs.solidcraft.xml
 
 %changelog
+* Mon Dec 07 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.57.0-1
+- update to 0.57.0
+
 * Thu Dec 03 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.54.1-1
 - update to 0.54.1
 
