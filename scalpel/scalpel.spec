@@ -27,7 +27,7 @@
 %global __brp_mangle_shebangs %{nil}
 
 Name:           scalpel
-Version:        1.0.7
+Version:        1.0.8
 Release:        1%{?dist}
 Summary:        Overlay to edit the loot filter of Path of Exile and price check items
 License:        AGPL-3.0-only
@@ -211,6 +211,9 @@ fi
 %{_datadir}/icons/hicolor/256x256/apps/scalpel.png
 
 %changelog
+* Thu Dec 10 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 1.0.8-1
+- update to 1.0.8
+
 * Mon Nov 30 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 1.0.7-1
 - update to 1.0.7
 
