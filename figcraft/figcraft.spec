@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           figcraft
-Version:        0.20.0
+Version:        0.21.0
 Release:        1%{?dist}
 Summary:        Open-source interface design and prototyping tool
 License:        MIT OR Apache-2.0
@@ -73,6 +73,7 @@ install -Dm644 payload/usr/share/doc/figcraft/OFL-biz-ud-mincho.txt %{buildroot}
 install -Dm644 payload/usr/share/doc/figcraft/OFL-biz-ud-pgothic.txt %{buildroot}%{_licensedir}/figcraft/OFL-biz-ud-pgothic.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-caladea.txt %{buildroot}%{_licensedir}/figcraft/OFL-caladea.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-carlito.txt %{buildroot}%{_licensedir}/figcraft/OFL-carlito.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-figtree.txt %{buildroot}%{_licensedir}/figcraft/OFL-figtree.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-inter.txt %{buildroot}%{_licensedir}/figcraft/OFL-inter.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-lato.txt %{buildroot}%{_licensedir}/figcraft/OFL-lato.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-liberation-mono.txt %{buildroot}%{_licensedir}/figcraft/OFL-liberation-mono.txt
@@ -83,12 +84,22 @@ install -Dm644 payload/usr/share/doc/figcraft/OFL-merriweather.txt %{buildroot}%
 install -Dm644 payload/usr/share/doc/figcraft/OFL-montserrat.txt %{buildroot}%{_licensedir}/figcraft/OFL-montserrat.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-nanum-gothic.txt %{buildroot}%{_licensedir}/figcraft/OFL-nanum-gothic.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-arabic.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-arabic.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-bengali.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-bengali.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-cjk-sc.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-cjk-sc.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-condensed.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-condensed.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-devanagari.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-devanagari.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-georgian.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-georgian.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-gujarati.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-gujarati.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-gurmukhi.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-gurmukhi.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-hebrew.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-hebrew.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-kannada.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-kannada.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-lao.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-lao.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-malayalam.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-malayalam.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-oriya.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-oriya.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-symbols-2.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-symbols-2.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-symbols.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-symbols.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-tamil.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-tamil.txt
+install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-telugu.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-telugu.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-noto-sans-thai.txt %{buildroot}%{_licensedir}/figcraft/OFL-noto-sans-thai.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-nunito-sans.txt %{buildroot}%{_licensedir}/figcraft/OFL-nunito-sans.txt
 install -Dm644 payload/usr/share/doc/figcraft/OFL-open-sans.txt %{buildroot}%{_licensedir}/figcraft/OFL-open-sans.txt
@@ -182,6 +193,9 @@ fi
 %{_datadir}/zsh/site-functions/_figcraft-cli
 
 %changelog
+* Wed Dec 16 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.21.0-1
+- update to 0.21.0
+
 * Mon Dec 07 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.20.0-1
 - update to 0.20.0
 
