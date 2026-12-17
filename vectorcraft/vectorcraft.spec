@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           vectorcraft
-Version:        0.25.3
+Version:        0.26.0
 Release:        1%{?dist}
 Summary:        Open-source vector illustration app
 License:        MIT OR Apache-2.0
@@ -173,6 +173,9 @@ fi
 %{_datadir}/mime/packages/ai.storyteller.vectorcraft.xml
 
 %changelog
+* Thu Dec 17 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.26.0-1
+- update to 0.26.0
+
 * Mon Dec 07 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.25.3-1
 - update to 0.25.3
 
