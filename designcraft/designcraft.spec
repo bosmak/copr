@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           designcraft
-Version:        0.22.0
+Version:        0.23.0
 Release:        1%{?dist}
 Summary:        Open-source page layout and publishing app
 License:        MIT OR Apache-2.0
@@ -59,6 +59,7 @@ rpm2archive -n %{SOURCE0} | tar -xf - -C payload
 install -Dm755 payload/usr/bin/designcraft %{buildroot}%{_bindir}/designcraft
 install -Dm755 payload/usr/bin/designcraft-cli %{buildroot}%{_bindir}/designcraft-cli
 install -Dm644 payload/usr/share/applications/ai.storyteller.designcraft.desktop %{buildroot}%{_datadir}/applications/ai.storyteller.designcraft.desktop
+install -Dm644 payload/usr/share/bash-completion/completions/designcraft-cli %{buildroot}%{_datadir}/bash-completion/completions/designcraft-cli
 install -Dm644 payload/usr/share/doc/designcraft/LICENSE-APACHE %{buildroot}%{_licensedir}/designcraft/LICENSE-APACHE
 install -Dm644 payload/usr/share/doc/designcraft/LICENSE-MIT %{buildroot}%{_licensedir}/designcraft/LICENSE-MIT
 install -Dm644 payload/usr/share/doc/designcraft/NOTICE %{buildroot}%{_licensedir}/designcraft/NOTICE
@@ -76,6 +77,7 @@ install -Dm644 payload/usr/share/doc/designcraft/OFL-noto-sans-symbols.txt %{bui
 install -Dm644 payload/usr/share/doc/designcraft/OFL-noto-sans-thai.txt %{buildroot}%{_licensedir}/designcraft/OFL-noto-sans-thai.txt
 install -Dm644 payload/usr/share/doc/designcraft/OFL-shippori-mincho.txt %{buildroot}%{_licensedir}/designcraft/OFL-shippori-mincho.txt
 install -Dm644 payload/usr/share/doc/designcraft/README.md %{buildroot}%{_docdir}/designcraft/README.md
+install -Dm644 payload/usr/share/fish/vendor_completions.d/designcraft-cli.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/designcraft-cli.fish
 install -Dm644 payload/usr/share/icons/hicolor/128x128/apps/ai.storyteller.designcraft.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/ai.storyteller.designcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/16x16/apps/ai.storyteller.designcraft.png %{buildroot}%{_datadir}/icons/hicolor/16x16/apps/ai.storyteller.designcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/24x24/apps/ai.storyteller.designcraft.png %{buildroot}%{_datadir}/icons/hicolor/24x24/apps/ai.storyteller.designcraft.png
@@ -85,8 +87,21 @@ install -Dm644 payload/usr/share/icons/hicolor/48x48/apps/ai.storyteller.designc
 install -Dm644 payload/usr/share/icons/hicolor/512x512/apps/ai.storyteller.designcraft.png %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/ai.storyteller.designcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/64x64/apps/ai.storyteller.designcraft.png %{buildroot}%{_datadir}/icons/hicolor/64x64/apps/ai.storyteller.designcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/scalable/apps/ai.storyteller.designcraft.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/ai.storyteller.designcraft.svg
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-app.1 %{buildroot}%{_mandir}/man1/designcraft-cli-app.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-bench.1 %{buildroot}%{_mandir}/man1/designcraft-cli-bench.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-commands.1 %{buildroot}%{_mandir}/man1/designcraft-cli-commands.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-describe.1 %{buildroot}%{_mandir}/man1/designcraft-cli-describe.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-links.1 %{buildroot}%{_mandir}/man1/designcraft-cli-links.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-mcp.1 %{buildroot}%{_mandir}/man1/designcraft-cli-mcp.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-perf.1 %{buildroot}%{_mandir}/man1/designcraft-cli-perf.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-run.1 %{buildroot}%{_mandir}/man1/designcraft-cli-run.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-script.1 %{buildroot}%{_mandir}/man1/designcraft-cli-script.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-thumbnail.1 %{buildroot}%{_mandir}/man1/designcraft-cli-thumbnail.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli-validate-pdf.1 %{buildroot}%{_mandir}/man1/designcraft-cli-validate-pdf.1
+install -Dm644 payload/usr/share/man/man1/designcraft-cli.1 %{buildroot}%{_mandir}/man1/designcraft-cli.1
 install -Dm644 payload/usr/share/metainfo/ai.storyteller.designcraft.metainfo.xml %{buildroot}%{_datadir}/metainfo/ai.storyteller.designcraft.metainfo.xml
 install -Dm644 payload/usr/share/mime/packages/ai.storyteller.designcraft.xml %{buildroot}%{_datadir}/mime/packages/ai.storyteller.designcraft.xml
+install -Dm644 payload/usr/share/zsh/site-functions/_designcraft-cli %{buildroot}%{_datadir}/zsh/site-functions/_designcraft-cli
 
 %post
 # Refresh the desktop entry, the MIME database and the icon cache. Every
@@ -121,12 +136,30 @@ fi
 %{_bindir}/designcraft
 %{_bindir}/designcraft-cli
 %{_datadir}/applications/ai.storyteller.designcraft.desktop
+%{_datadir}/bash-completion/completions/designcraft-cli
+%{_datadir}/fish/vendor_completions.d/designcraft-cli.fish
 %{_datadir}/icons/hicolor/*/apps/ai.storyteller.designcraft.png
 %{_datadir}/icons/hicolor/*/apps/ai.storyteller.designcraft.svg
+%{_mandir}/man1/designcraft-cli-app.1*
+%{_mandir}/man1/designcraft-cli-bench.1*
+%{_mandir}/man1/designcraft-cli-commands.1*
+%{_mandir}/man1/designcraft-cli-describe.1*
+%{_mandir}/man1/designcraft-cli-links.1*
+%{_mandir}/man1/designcraft-cli-mcp.1*
+%{_mandir}/man1/designcraft-cli-perf.1*
+%{_mandir}/man1/designcraft-cli-run.1*
+%{_mandir}/man1/designcraft-cli-script.1*
+%{_mandir}/man1/designcraft-cli-thumbnail.1*
+%{_mandir}/man1/designcraft-cli-validate-pdf.1*
+%{_mandir}/man1/designcraft-cli.1*
 %{_datadir}/metainfo/ai.storyteller.designcraft.metainfo.xml
 %{_datadir}/mime/packages/ai.storyteller.designcraft.xml
+%{_datadir}/zsh/site-functions/_designcraft-cli
 
 %changelog
+* Sun Dec 20 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.23.0-1
+- update to 0.23.0
+
 * Sun Nov 29 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.22.0-1
 - update to 0.22.0
 
