@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           vectorcraft
-Version:        0.25.3
+Version:        0.27.0
 Release:        1%{?dist}
 Summary:        Open-source vector illustration app
 License:        MIT OR Apache-2.0
@@ -131,6 +131,62 @@ install -Dm644 payload/usr/share/icons/hicolor/64x64/apps/ai.storyteller.vectorc
 install -Dm644 payload/usr/share/icons/hicolor/scalable/apps/ai.storyteller.vectorcraft.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/ai.storyteller.vectorcraft.svg
 install -Dm644 payload/usr/share/metainfo/ai.storyteller.vectorcraft.metainfo.xml %{buildroot}%{_datadir}/metainfo/ai.storyteller.vectorcraft.metainfo.xml
 install -Dm644 payload/usr/share/mime/packages/ai.storyteller.vectorcraft.xml %{buildroot}%{_datadir}/mime/packages/ai.storyteller.vectorcraft.xml
+install -Dm644 payload/usr/share/vectorcraft/fonts/biz-ud-mincho/BIZUDMincho-Regular.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/biz-ud-mincho/BIZUDMincho-Regular.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/biz-ud-mincho/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/biz-ud-mincho/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/biz-ud-pgothic/BIZUDPGothic-Bold.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/biz-ud-pgothic/BIZUDPGothic-Bold.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/biz-ud-pgothic/BIZUDPGothic-Regular.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/biz-ud-pgothic/BIZUDPGothic-Regular.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/biz-ud-pgothic/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/biz-ud-pgothic/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/Inter-Medium.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/Inter-Medium.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/Inter-Regular.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/Inter-Regular.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/Inter-SemiBold.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/Inter-SemiBold.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/JetBrainsMono-Regular.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/JetBrainsMono-Regular.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/OFL-Inter.txt %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/OFL-Inter.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/OFL-JetBrainsMono.txt %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/OFL-JetBrainsMono.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/OFL-SourceSans3.txt %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/OFL-SourceSans3.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/OFL-SourceSerif4.txt %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/OFL-SourceSerif4.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/SourceSans3-Bold.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/SourceSans3-Bold.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/SourceSans3-It.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/SourceSans3-It.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/SourceSans3-Semibold.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/SourceSans3-Semibold.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/bundled/SourceSerif4-Regular.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/bundled/SourceSerif4-Regular.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/id.txt %{buildroot}%{_datadir}/vectorcraft/fonts/id.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/nanum-gothic/NanumGothic-Regular.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/nanum-gothic/NanumGothic-Regular.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/nanum-gothic/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/nanum-gothic/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-arabic/NotoSansArabic.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-arabic/NotoSansArabic.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-arabic/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-arabic/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-bengali/NotoSansBengali.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-bengali/NotoSansBengali.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-bengali/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-bengali/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-cjk-sc/NotoSansCJKsc-Regular.otf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-cjk-sc/NotoSansCJKsc-Regular.otf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-cjk-sc/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-cjk-sc/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-devanagari/NotoSansDevanagari-Regular.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-devanagari/NotoSansDevanagari-Regular.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-devanagari/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-devanagari/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-georgian/NotoSansGeorgian.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-georgian/NotoSansGeorgian.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-georgian/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-georgian/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-gujarati/NotoSansGujarati.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-gujarati/NotoSansGujarati.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-gujarati/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-gujarati/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-gurmukhi/NotoSansGurmukhi.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-gurmukhi/NotoSansGurmukhi.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-gurmukhi/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-gurmukhi/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-hebrew/NotoSansHebrew-Regular.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-hebrew/NotoSansHebrew-Regular.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-hebrew/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-hebrew/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-kannada/NotoSansKannada.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-kannada/NotoSansKannada.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-kannada/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-kannada/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-lao/NotoSansLao.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-lao/NotoSansLao.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-lao/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-lao/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-malayalam/NotoSansMalayalam.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-malayalam/NotoSansMalayalam.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-malayalam/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-malayalam/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-oriya/NotoSansOriya.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-oriya/NotoSansOriya.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-oriya/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-oriya/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-symbols-2/NotoSansSymbols2-Regular.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-symbols-2/NotoSansSymbols2-Regular.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-symbols-2/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-symbols-2/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-symbols/NotoSansSymbols.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-symbols/NotoSansSymbols.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-symbols/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-symbols/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-tamil/NotoSansTamil.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-tamil/NotoSansTamil.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-tamil/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-tamil/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-telugu/NotoSansTelugu.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-telugu/NotoSansTelugu.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-telugu/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-telugu/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-thai/NotoSansThai.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-thai/NotoSansThai.ttf
+install -Dm644 payload/usr/share/vectorcraft/fonts/noto-sans-thai/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/noto-sans-thai/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/shippori-mincho/OFL.txt %{buildroot}%{_datadir}/vectorcraft/fonts/shippori-mincho/OFL.txt
+install -Dm644 payload/usr/share/vectorcraft/fonts/shippori-mincho/ShipporiMincho-Regular.ttf %{buildroot}%{_datadir}/vectorcraft/fonts/shippori-mincho/ShipporiMincho-Regular.ttf
 
 %post
 # Refresh the desktop entry, the MIME database and the icon cache. Every
@@ -171,8 +227,67 @@ fi
 %{_datadir}/icons/hicolor/*/apps/ai.storyteller.vectorcraft.svg
 %{_datadir}/metainfo/ai.storyteller.vectorcraft.metainfo.xml
 %{_datadir}/mime/packages/ai.storyteller.vectorcraft.xml
+%{_datadir}/vectorcraft/fonts/biz-ud-mincho/BIZUDMincho-Regular.ttf
+%{_datadir}/vectorcraft/fonts/biz-ud-mincho/OFL.txt
+%{_datadir}/vectorcraft/fonts/biz-ud-pgothic/BIZUDPGothic-Bold.ttf
+%{_datadir}/vectorcraft/fonts/biz-ud-pgothic/BIZUDPGothic-Regular.ttf
+%{_datadir}/vectorcraft/fonts/biz-ud-pgothic/OFL.txt
+%{_datadir}/vectorcraft/fonts/bundled/Inter-Medium.ttf
+%{_datadir}/vectorcraft/fonts/bundled/Inter-Regular.ttf
+%{_datadir}/vectorcraft/fonts/bundled/Inter-SemiBold.ttf
+%{_datadir}/vectorcraft/fonts/bundled/JetBrainsMono-Regular.ttf
+%{_datadir}/vectorcraft/fonts/bundled/OFL-Inter.txt
+%{_datadir}/vectorcraft/fonts/bundled/OFL-JetBrainsMono.txt
+%{_datadir}/vectorcraft/fonts/bundled/OFL-SourceSans3.txt
+%{_datadir}/vectorcraft/fonts/bundled/OFL-SourceSerif4.txt
+%{_datadir}/vectorcraft/fonts/bundled/SourceSans3-Bold.ttf
+%{_datadir}/vectorcraft/fonts/bundled/SourceSans3-It.ttf
+%{_datadir}/vectorcraft/fonts/bundled/SourceSans3-Semibold.ttf
+%{_datadir}/vectorcraft/fonts/bundled/SourceSerif4-Regular.ttf
+%{_datadir}/vectorcraft/fonts/id.txt
+%{_datadir}/vectorcraft/fonts/nanum-gothic/NanumGothic-Regular.ttf
+%{_datadir}/vectorcraft/fonts/nanum-gothic/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-arabic/NotoSansArabic.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-arabic/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-bengali/NotoSansBengali.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-bengali/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-cjk-sc/NotoSansCJKsc-Regular.otf
+%{_datadir}/vectorcraft/fonts/noto-sans-cjk-sc/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-devanagari/NotoSansDevanagari-Regular.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-devanagari/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-georgian/NotoSansGeorgian.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-georgian/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-gujarati/NotoSansGujarati.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-gujarati/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-gurmukhi/NotoSansGurmukhi.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-gurmukhi/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-hebrew/NotoSansHebrew-Regular.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-hebrew/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-kannada/NotoSansKannada.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-kannada/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-lao/NotoSansLao.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-lao/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-malayalam/NotoSansMalayalam.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-malayalam/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-oriya/NotoSansOriya.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-oriya/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-symbols-2/NotoSansSymbols2-Regular.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-symbols-2/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-symbols/NotoSansSymbols.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-symbols/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-tamil/NotoSansTamil.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-tamil/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-telugu/NotoSansTelugu.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-telugu/OFL.txt
+%{_datadir}/vectorcraft/fonts/noto-sans-thai/NotoSansThai.ttf
+%{_datadir}/vectorcraft/fonts/noto-sans-thai/OFL.txt
+%{_datadir}/vectorcraft/fonts/shippori-mincho/OFL.txt
+%{_datadir}/vectorcraft/fonts/shippori-mincho/ShipporiMincho-Regular.ttf
 
 %changelog
+* Mon Dec 21 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.27.0-1
+- update to 0.27.0
+
 * Mon Dec 07 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.25.3-1
 - update to 0.25.3
 
