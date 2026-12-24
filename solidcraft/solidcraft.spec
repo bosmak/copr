@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           solidcraft
-Version:        0.68.0
+Version:        0.71.0
 Release:        1%{?dist}
 Summary:        Open-source parametric 3D CAD application
 License:        MIT OR Apache-2.0
@@ -172,6 +172,9 @@ fi
 %{_datadir}/mime/packages/io.tangencylabs.solidcraft.xml
 
 %changelog
+* Thu Dec 24 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.71.0-1
+- update to 0.71.0
+
 * Sat Dec 19 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.68.0-1
 - update to 0.68.0
 
