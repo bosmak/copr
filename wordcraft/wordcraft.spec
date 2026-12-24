@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           wordcraft
-Version:        0.21.0
+Version:        0.22.0
 Release:        1%{?dist}
 Summary:        Open-source word processor that works the way Word users expect
 License:        MIT OR Apache-2.0
@@ -58,6 +58,7 @@ rpm2archive -n %{SOURCE0} | tar -xf - -C payload
 install -Dm755 payload/usr/bin/wordcraft %{buildroot}%{_bindir}/wordcraft
 install -Dm755 payload/usr/bin/wordcraft-cli %{buildroot}%{_bindir}/wordcraft-cli
 install -Dm644 payload/usr/share/applications/ai.storyteller.wordcraft.desktop %{buildroot}%{_datadir}/applications/ai.storyteller.wordcraft.desktop
+install -Dm644 payload/usr/share/bash-completion/completions/wordcraft-cli %{buildroot}%{_datadir}/bash-completion/completions/wordcraft-cli
 install -Dm644 payload/usr/share/doc/wordcraft/ATTRIBUTION.md %{buildroot}%{_docdir}/wordcraft/ATTRIBUTION.md
 install -Dm644 payload/usr/share/doc/wordcraft/LICENSE-APACHE %{buildroot}%{_licensedir}/wordcraft/LICENSE-APACHE
 install -Dm644 payload/usr/share/doc/wordcraft/LICENSE-MIT %{buildroot}%{_licensedir}/wordcraft/LICENSE-MIT
@@ -76,6 +77,7 @@ install -Dm644 payload/usr/share/doc/wordcraft/OFL-noto-sans-symbols.txt %{build
 install -Dm644 payload/usr/share/doc/wordcraft/OFL-noto-sans-thai.txt %{buildroot}%{_licensedir}/wordcraft/OFL-noto-sans-thai.txt
 install -Dm644 payload/usr/share/doc/wordcraft/OFL-shippori-mincho.txt %{buildroot}%{_licensedir}/wordcraft/OFL-shippori-mincho.txt
 install -Dm644 payload/usr/share/doc/wordcraft/README.md %{buildroot}%{_docdir}/wordcraft/README.md
+install -Dm644 payload/usr/share/fish/vendor_completions.d/wordcraft-cli.fish %{buildroot}%{_datadir}/fish/vendor_completions.d/wordcraft-cli.fish
 install -Dm644 payload/usr/share/icons/hicolor/128x128/apps/ai.storyteller.wordcraft.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/ai.storyteller.wordcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/16x16/apps/ai.storyteller.wordcraft.png %{buildroot}%{_datadir}/icons/hicolor/16x16/apps/ai.storyteller.wordcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/24x24/apps/ai.storyteller.wordcraft.png %{buildroot}%{_datadir}/icons/hicolor/24x24/apps/ai.storyteller.wordcraft.png
@@ -85,8 +87,21 @@ install -Dm644 payload/usr/share/icons/hicolor/48x48/apps/ai.storyteller.wordcra
 install -Dm644 payload/usr/share/icons/hicolor/512x512/apps/ai.storyteller.wordcraft.png %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/ai.storyteller.wordcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/64x64/apps/ai.storyteller.wordcraft.png %{buildroot}%{_datadir}/icons/hicolor/64x64/apps/ai.storyteller.wordcraft.png
 install -Dm644 payload/usr/share/icons/hicolor/scalable/apps/ai.storyteller.wordcraft.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/ai.storyteller.wordcraft.svg
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-commands.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-commands.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-convert.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-convert.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-info.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-info.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-inspect.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-inspect.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-mcp.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-mcp.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-parity.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-parity.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-render.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-render.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-run.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-run.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-text.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-text.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-validate.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-validate.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli-zotero.1 %{buildroot}%{_mandir}/man1/wordcraft-cli-zotero.1
+install -Dm644 payload/usr/share/man/man1/wordcraft-cli.1 %{buildroot}%{_mandir}/man1/wordcraft-cli.1
 install -Dm644 payload/usr/share/metainfo/ai.storyteller.wordcraft.metainfo.xml %{buildroot}%{_datadir}/metainfo/ai.storyteller.wordcraft.metainfo.xml
 install -Dm644 payload/usr/share/mime/packages/ai.storyteller.wordcraft.xml %{buildroot}%{_datadir}/mime/packages/ai.storyteller.wordcraft.xml
+install -Dm644 payload/usr/share/zsh/site-functions/_wordcraft-cli %{buildroot}%{_datadir}/zsh/site-functions/_wordcraft-cli
 
 %post
 # Refresh the desktop entry, the MIME database and the icon cache. Every
@@ -122,12 +137,30 @@ fi
 %{_bindir}/wordcraft
 %{_bindir}/wordcraft-cli
 %{_datadir}/applications/ai.storyteller.wordcraft.desktop
+%{_datadir}/bash-completion/completions/wordcraft-cli
+%{_datadir}/fish/vendor_completions.d/wordcraft-cli.fish
 %{_datadir}/icons/hicolor/*/apps/ai.storyteller.wordcraft.png
 %{_datadir}/icons/hicolor/*/apps/ai.storyteller.wordcraft.svg
+%{_mandir}/man1/wordcraft-cli-commands.1*
+%{_mandir}/man1/wordcraft-cli-convert.1*
+%{_mandir}/man1/wordcraft-cli-info.1*
+%{_mandir}/man1/wordcraft-cli-inspect.1*
+%{_mandir}/man1/wordcraft-cli-mcp.1*
+%{_mandir}/man1/wordcraft-cli-parity.1*
+%{_mandir}/man1/wordcraft-cli-render.1*
+%{_mandir}/man1/wordcraft-cli-run.1*
+%{_mandir}/man1/wordcraft-cli-text.1*
+%{_mandir}/man1/wordcraft-cli-validate.1*
+%{_mandir}/man1/wordcraft-cli-zotero.1*
+%{_mandir}/man1/wordcraft-cli.1*
 %{_datadir}/metainfo/ai.storyteller.wordcraft.metainfo.xml
 %{_datadir}/mime/packages/ai.storyteller.wordcraft.xml
+%{_datadir}/zsh/site-functions/_wordcraft-cli
 
 %changelog
+* Thu Dec 24 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.22.0-1
+- update to 0.22.0
+
 * Wed Dec 09 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.21.0-1
 - update to 0.21.0
 
