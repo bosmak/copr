@@ -205,6 +205,15 @@ class SteamTrayMenu(dbus.service.Object):
         dbus.service.Object.__init__(self, bus, MENU_PATH)
         self._bus = bus
         self._remote = None
+        self._on_proxy_error = None
+
+    def set_proxy_error_handler(self, handler):
+        self._on_proxy_error = handler
+
+    def _proxy_failed(self, exc, what):
+        log(f"{what} proxy failed: {exc}")
+        if self._on_proxy_error is not None:
+            self._on_proxy_error()
 
     def set_remote(self, service, path):
         """Point the menu at Steam's own dbusmenu."""
@@ -263,7 +272,7 @@ class SteamTrayMenu(dbus.service.Object):
                     parent_id, recursion_depth, property_names
                 )
             except dbus.DBusException as exc:
-                log(f"GetLayout proxy failed: {exc}")
+                self._proxy_failed(exc, "GetLayout")
         return dbus.UInt32(1), self._fallback_layout()
 
     @dbus.service.method(MENU_IFACE, in_signature="asas", out_signature="a{ia{sv}}")
@@ -272,7 +281,7 @@ class SteamTrayMenu(dbus.service.Object):
             try:
                 return self._remote.GetGroupProperties(ids, property_names)
             except dbus.DBusException as exc:
-                log(f"GetGroupProperties proxy failed: {exc}")
+                self._proxy_failed(exc, "GetGroupProperties")
         out = dbus.Dictionary({}, signature="ia{sv}")
         for item_id, label, _args in FALLBACK_ITEMS:
             if int(item_id) in [int(i) for i in ids]:
@@ -285,7 +294,7 @@ class SteamTrayMenu(dbus.service.Object):
             try:
                 return self._remote.GetProperty(item_id, name)
             except dbus.DBusException as exc:
-                log(f"GetProperty proxy failed: {exc}")
+                self._proxy_failed(exc, "GetProperty")
         for iid, label, _args in FALLBACK_ITEMS:
             if iid == item_id:
                 if name == "label":
@@ -303,7 +312,7 @@ class SteamTrayMenu(dbus.service.Object):
                 self._remote.Event(item_id, event_id, data, timestamp)
                 return
             except dbus.DBusException as exc:
-                log(f"Event proxy failed: {exc}")
+                self._proxy_failed(exc, "Event")
         if event_id != "clicked":
             return
         for iid, _label, args in FALLBACK_ITEMS:
@@ -317,7 +326,7 @@ class SteamTrayMenu(dbus.service.Object):
             try:
                 return self._remote.AboutToShow(item_id)
             except dbus.DBusException as exc:
-                log(f"AboutToShow proxy failed: {exc}")
+                self._proxy_failed(exc, "AboutToShow")
         return dbus.Boolean(False)
 
     # Some hosts (quickshell) probe the menu object for properties.
@@ -524,6 +533,9 @@ class SteamMirror:
         self.item = item
         self.steam_service = None
         self.steam_path = None
+        self._probing = False
+        self._stale = False
+        item._menu.set_proxy_error_handler(self.invalidate)
 
     @property
     def steam_address(self):
@@ -536,10 +548,47 @@ class SteamMirror:
         """Forget Steam's indicator (it is gone)."""
         if self.steam_service is None:
             return
-        log("forgetting Steam's indicator")
+        log(f"forgetting Steam's indicator at {self.steam_address}")
         self.steam_service = None
         self.steam_path = None
+        self._probing = False
+        self._stale = False
         self.item._menu.set_remote(None, None)
+
+    def invalidate(self):
+        """Drop the dead menu proxy but keep the indicator address to retry."""
+        if self.steam_service is None:
+            return
+        if not self._stale:
+            log(f"menu link to {self.steam_address} failed, will refresh")
+        self._stale = True
+        self.item._menu.set_remote(None, None)
+
+    def probe_cached(self):
+        """Check that a cached indicator still exists after the watcher lost it."""
+        if not self.steam_service or self._probing:
+            return
+        self._probing = True
+        self._get_id(self.steam_service, self.steam_path)
+
+    def _get_id(self, service, path):
+        try:
+            obj = self.bus.get_object(service, path)
+            item_props = dbus.Interface(obj, PROPS_IFACE)
+            item_props.Get(
+                SNI_IFACE,
+                "Id",
+                reply_handler=lambda iid: self._got_id(str(iid), service, path),
+                error_handler=lambda exc: self._on_item_error(exc, service, path),
+            )
+        except dbus.DBusException as exc:
+            self._on_item_error(exc, service, path)
+
+    def _on_item_error(self, exc, service, path):
+        if self.steam_service != service or self.steam_path != path:
+            return
+        log(f"Steam indicator {service}{path} unreachable: {exc}")
+        self.reset()
 
     def find_steam_item(self, items):
         """Pick Steam's own indicator out of the watcher's item list."""
@@ -550,28 +599,25 @@ class SteamMirror:
             if service == BUS_NAME:
                 # That is us.
                 continue
-            try:
-                obj = self.bus.get_object(service, path)
-                item_props = dbus.Interface(obj, PROPS_IFACE)
-                item_props.Get(
-                    "org.kde.StatusNotifierItem",
-                    "Id",
-                    reply_handler=lambda iid, service=service, path=path: self._got_id(
-                        str(iid), service, path
-                    ),
-                    error_handler=lambda e: None,
-                )
-            except dbus.DBusException as exc:
-                log(f"could not read {service}{path}: {exc}")
-                continue
+            self._get_id(service, path)
 
     def _got_id(self, item_id, service, path):
         if item_id != "steam":
+            if self.steam_service == service and self.steam_path == path:
+                log(f"Steam indicator at {service}{path} is gone (id {item_id})")
+                self.reset()
             return
         if self.steam_service == service and self.steam_path == path:
+            self._probing = False
+            if self._stale:
+                self._stale = False
+                log(f"refreshing link to {service}{path}")
+                self._sync_steam_properties()
             return
+        self._probing = False
         self.steam_service = service
         self.steam_path = path
+        self._stale = False
         log(f"mirroring Steam indicator at {service}{path}")
         self._sync_steam_properties()
         try:
@@ -609,6 +655,7 @@ class SteamMirror:
             )
         except dbus.DBusException as exc:
             log(f"could not read Steam properties: {exc}")
+            self.invalidate()
 
     def _on_properties_changed(self, interface, changed, invalidated, object_path=None):
         if not changed:
@@ -712,25 +759,26 @@ def sync_tray(item, mirror, presence):
     items = presence.items()
     listed = items is not None and QUALIFIED_ITEM in items
 
-    # Steam's own indicator is the most reliable sign that Steam is up.
-    steam_gone = (
-        mirror.steam_address and items is not None and mirror.steam_address not in items
-    )
-    if steam_gone:
-        mirror.reset()
+    if items is not None:
+        # The watcher can lose Steam's entry while Steam's indicator is still
+        # alive.  Probe the cached address before dropping the link, and look
+        # for a new Steam entry in the list as well.
+        if mirror.steam_address and mirror.steam_address not in items:
+            mirror.probe_cached()
+        mirror.find_steam_item(items)
 
     running = steam_running() or mirror.steam_service is not None
 
-    if not running and presence.owned:
-        log("Steam is gone, taking the icon out of the tray")
-        presence.release()
-    elif running and items is not None and not listed and presence.acquire():
-        # The watcher does not know us: either we are just coming back from
-        # Steam being closed, or the shell restarted and lost our item.
+    if not running:
+        if presence.owned:
+            log("Steam is gone, taking the icon out of the tray")
+            presence.release()
+    elif (
+        items is not None and (not listed or not presence.owned) and presence.acquire()
+    ):
+        # Register when the watcher lost us (shell restart) or when its entry
+        # points at a name we no longer own (a stale entry after a race).
         presence.register()
-
-    if items is not None:
-        mirror.find_steam_item(items)
 
     item.set_state(status="Active" if running else "Passive")
     return True

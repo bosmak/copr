@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           steam-fix-trayicon
-Version:        0.2.0
+Version:        0.2.1
 Release:        1%{?dist}
 Summary:        Replacement Steam tray icon: double click opens the Steam window
 License:        MIT
@@ -178,6 +178,11 @@ fi
 %{_userunitdir}/dms.service.d/99-steam-fix-trayicon.conf
 
 %changelog
+* Fri Dec 25 2026 Gustavo Bosmak <gustavo.bosmak@gmail.com> - 0.2.1-1
+- keep the link to Steam's indicator when the watcher drops its entry: probe
+  the cached indicator before forgetting it, refresh the menu proxy after a
+  proxy failure, and re-register our tray item when its watcher entry is stale
+
 * Wed Oct 28 2026 Gustavo Bosmak <gustavo.bosmak@gmail.com> - 0.2.0-1
 - the icon now follows Steam: it is only in the tray while the Steam
   client runs and it is taken out of the tray again when the client exits.
