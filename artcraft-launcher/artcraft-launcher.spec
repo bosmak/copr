@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           artcraft-launcher
-Version:        0.21.2
+Version:        0.21.3
 Release:        1%{?dist}
 Summary:        Install, update and launch the Craft App Suite
 License:        MIT OR Apache-2.0
@@ -126,6 +126,9 @@ fi
 %{_datadir}/metainfo/ai.storyteller.artcraft-launcher.metainfo.xml
 
 %changelog
+* Sat Dec 26 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.21.3-1
+- update to 0.21.3
+
 * Thu Dec 24 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.21.2-1
 - update to 0.21.2
 
