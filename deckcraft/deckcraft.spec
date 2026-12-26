@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           deckcraft
-Version:        0.20.0
+Version:        0.21.0
 Release:        1%{?dist}
 Summary:        Open-source presentation app that works the way PowerPoint users expect
 License:        MIT OR Apache-2.0
@@ -23,8 +23,8 @@ Source1:        https://github.com/storytold/deckcraft/releases/download/v%{vers
 # that provide them. Some of them are loaded with dlopen() at runtime,
 # so rpm's automatic ELF dependency detection does not see them.
 Requires:       libxkbcommon
-Requires:       alsa-lib
 Requires:       (vulkan-loader or mesa-libEGL)
+Requires:       alsa-lib
 
 # Upstream only publishes x86_64 Linux builds.
 ExclusiveArch:  x86_64
@@ -143,6 +143,9 @@ fi
 %{_datadir}/mime/packages/ai.storyteller.deckcraft.xml
 
 %changelog
+* Sat Dec 26 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.21.0-1
+- update to 0.21.0
+
 * Sun Nov 29 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.20.0-1
 - update to 0.20.0
 
