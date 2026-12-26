@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           limusic
-Version:        1.5.0
+Version:        2.0.0
 Release:        1%{?dist}
 Summary:        Desktop client for YouTube Music
 License:        GPL-3.0-or-later
@@ -25,12 +25,23 @@ Source1:        https://raw.githubusercontent.com/SimoHypers/limusic/v%{version}
 # same: the sonames it lists are translated into the Fedora packages
 # that provide them. Some of them are loaded with dlopen() at runtime,
 # so rpm's automatic ELF dependency detection does not see them.
-Requires:       libappindicator-gtk3
+Requires:       libcairo.so.2
 Requires:       libcrypto.so.3
+Requires:       libdbus-1.so.3
+Requires:       libgdk-3.so.0
+Requires:       libgdk_pixbuf-2.0.so.0
+Requires:       libgio-2.0.so.0
+Requires:       libglib-2.0.so.0
+Requires:       libgobject-2.0.so.0
 Requires:       gtk3
+Requires:       libjavascriptcoregtk-4.1.so.0
+Requires:       libmpv.so.2
+Requires:       libsoup-3.0.so.0
 Requires:       libssl.so.3
 Requires:       webkit2gtk4.1
-Requires:       mpv-libs
+Requires:       libxcb
+Requires:       libxkbcommon-x11
+Requires:       libxkbcommon
 
 # Upstream only publishes x86_64 Linux builds.
 ExclusiveArch:  x86_64
@@ -68,14 +79,14 @@ install -Dm644 %{SOURCE1} payload/usr/share/doc/limusic/LICENSE
 # Nothing to build — we ship upstream's prebuilt binaries verbatim.
 
 %install
-install -Dm755 payload/usr/bin/limusic-app %{buildroot}%{_bindir}/limusic-app
+install -Dm644 payload/usr/share/applications/limusic-native.desktop %{buildroot}%{_datadir}/applications/limusic-native.desktop
 install -Dm644 payload/usr/share/applications/limusic.desktop %{buildroot}%{_datadir}/applications/limusic.desktop
 install -Dm644 payload/usr/share/doc/limusic/LICENSE %{buildroot}%{_licensedir}/limusic/LICENSE
-install -Dm644 payload/usr/share/icons/hicolor/128x128/apps/limusic-app.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/limusic-app.png
-install -Dm644 payload/usr/share/icons/hicolor/256x256@2/apps/limusic-app.png %{buildroot}%{_datadir}/icons/hicolor/256x256@2/apps/limusic-app.png
-install -Dm644 payload/usr/share/icons/hicolor/32x32/apps/limusic-app.png %{buildroot}%{_datadir}/icons/hicolor/32x32/apps/limusic-app.png
-install -Dm644 payload/usr/share/icons/hicolor/512x512/apps/limusic-app.png %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/limusic-app.png
-install -Dm644 payload/usr/share/icons/hicolor/64x64/apps/limusic-app.png %{buildroot}%{_datadir}/icons/hicolor/64x64/apps/limusic-app.png
+install -Dm644 payload/usr/share/icons/hicolor/128x128/apps/limusic-native.png %{buildroot}%{_datadir}/icons/hicolor/128x128/apps/limusic-native.png
+install -Dm644 payload/usr/share/icons/hicolor/256x256/apps/limusic-native.png %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/limusic-native.png
+install -Dm644 payload/usr/share/icons/hicolor/32x32/apps/limusic-native.png %{buildroot}%{_datadir}/icons/hicolor/32x32/apps/limusic-native.png
+install -Dm644 payload/usr/share/icons/hicolor/512x512/apps/limusic-native.png %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/limusic-native.png
+install -Dm644 payload/usr/share/icons/hicolor/64x64/apps/limusic-native.png %{buildroot}%{_datadir}/icons/hicolor/64x64/apps/limusic-native.png
 
 %post
 # Refresh the desktop entry, the MIME database and the icon cache. Every
@@ -103,11 +114,14 @@ fi
 
 %files
 %license %{_licensedir}/limusic/LICENSE
-%{_bindir}/limusic-app
+%{_datadir}/applications/limusic-native.desktop
 %{_datadir}/applications/limusic.desktop
-%{_datadir}/icons/hicolor/*/apps/limusic-app.png
+%{_datadir}/icons/hicolor/*/apps/limusic-native.png
 
 %changelog
+* Sat Dec 26 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 2.0.0-1
+- update to 2.0.0
+
 * Fri Dec 04 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 1.5.0-1
 - update to 1.5.0
 
