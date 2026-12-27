@@ -1,8 +1,8 @@
-%global commit c0a3ca36cbb4734c1b1a79ebc052993c0e23c4c1
+%global commit 31876514f96762e700c4d2267265bc8d64054f2b
 
 Name:           limusic-fork
-Version:        1.4.0~rc.10
-Release:        4%{?dist}
+Version:        2.0.1
+Release:        1%{?dist}
 Summary:        Desktop client for YouTube Music with casting support
 License:        GPL-3.0-or-later
 URL:            https://github.com/bosmak/limusic/tree/feature/cast-2.0
@@ -135,6 +135,9 @@ fi
 %{_datadir}/icons/hicolor/*/apps/limusic-fork.png
 
 %changelog
+* Sun Dec 27 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 2.0.1-1
+- update to upstream commit 31876514f96762e700c4d2267265bc8d64054f2b
+
 * Sun Dec 27 2026 Gustavo Bosmak <gustavo.bosmak@gmail.com> - 1.4.0~rc.10-4
 - follow the feature/cast-2.0 branch instead of feature/cast
 
