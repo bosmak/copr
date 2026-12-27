@@ -18,13 +18,13 @@ jobs:
     container:
       image: fedora:44
     steps:
+      - name: deps
+        run: dnf install -y git gh curl python3
+
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: deps
-        run: dnf install -y git gh curl python3
 
       - name: Update the branch pin
         id: update
