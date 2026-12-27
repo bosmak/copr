@@ -166,9 +166,9 @@ Upstream: <https://github.com/SimoHypers/limusic>
 
 ### limusic-fork
 
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](https://github.com/bosmak/limusic/blob/feature/cast/LICENSE)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](https://github.com/bosmak/limusic/blob/feature/cast-2.0/LICENSE)
 
-Desktop client for YouTube Music, built from the `feature/cast` branch of
+Desktop client for YouTube Music, built from the `feature/cast-2.0` branch of
 Gustavo Bosmak's fork. It can cast the current queue to Chromecast, Google Home
 and DLNA renderers on the local network.
 
@@ -179,7 +179,7 @@ settings, its session and its logs.
 sudo dnf install limusic-fork
 ```
 
-Source: <https://github.com/bosmak/limusic/tree/feature/cast>
+Source: <https://github.com/bosmak/limusic/tree/feature/cast-2.0>
 
 ### mitcad
 

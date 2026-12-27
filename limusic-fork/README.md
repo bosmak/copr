@@ -1,9 +1,9 @@
-# limusic-fork — https://github.com/bosmak/limusic/tree/feature/cast
+# limusic-fork — https://github.com/bosmak/limusic/tree/feature/cast-2.0
 
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](https://github.com/bosmak/limusic/blob/feature/cast/LICENSE)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](https://github.com/bosmak/limusic/blob/feature/cast-2.0/LICENSE)
 
-Desktop client for YouTube Music, built from the `feature/cast` branch of
-Gustavo Bosmak's fork.
+Desktop client for YouTube Music, built from the `feature/cast-2.0`
+branch of Gustavo Bosmak's fork.
 
 Limusic talks to the internal API of YouTube directly and plays audio through
 libmpv: no browser runtime, no backend server, and no ads in the audio. The
@@ -27,9 +27,9 @@ sudo dnf install limusic-fork
 The application appears in the app menu as **Limusic Fork**. Its executable is
 `/usr/bin/limusic-fork-app`.
 
-The packaging repository checks the fork's `feature/cast` branch daily. When
-it changes, a pull request updates the pinned source commit; merging it
-rebuilds and publishes the package to COPR.
+The packaging repository checks the fork's `feature/cast-2.0` branch
+daily. When it changes, a pull request updates the pinned source commit;
+merging it rebuilds and publishes the package to COPR.
 
 The dependencies are installed with the package: `mpv-libs` plays the audio,
 `webkit2gtk4.1` renders the interface and `libappindicator-gtk3` provides the

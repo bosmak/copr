@@ -9,6 +9,9 @@ permissions:
   contents: write
   pull-requests: write
 
+env:
+  BRANCH: feature/cast-2.0
+
 jobs:
   update:
     runs-on: ubuntu-24.04
@@ -32,7 +35,7 @@ jobs:
 
           commit=$(
             git ls-remote https://github.com/bosmak/limusic.git \
-              refs/heads/feature/cast | awk '{print $1}'
+              refs/heads/$BRANCH | awk '{print $1}'
           )
           [ -n "$commit" ]
 
@@ -41,7 +44,7 @@ jobs:
               limusic-fork/limusic-fork.spec
           )
           if [ "$commit" = "$current" ]; then
-            echo "The feature/cast branch is already at $commit."
+            echo "The $BRANCH branch is already at $commit."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -83,7 +86,7 @@ jobs:
             fi
             if [ -n "$pr_number" ]; then
               gh pr close "$pr_number" \
-                --comment "Superseded by a newer feature/cast commit."
+                --comment "Superseded by a newer $BRANCH commit."
             fi
             git push origin --delete "$branch"
           fi
@@ -104,7 +107,7 @@ jobs:
             --base main \
             --head "$branch" \
             --title "chore: update limusic-fork to ${commit:0:12}" \
-            --body "The \`feature/cast\` branch of the Limusic fork moved to [$commit](https://github.com/bosmak/limusic/commit/$commit).
+            --body "The \`${BRANCH}\` branch of the Limusic fork moved to [$commit](https://github.com/bosmak/limusic/commit/$commit).
 
           Upstream application version: \`$version\`.
 

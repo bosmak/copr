@@ -2,10 +2,10 @@
 
 Name:           limusic-fork
 Version:        1.4.0~rc.10
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Desktop client for YouTube Music with casting support
 License:        GPL-3.0-or-later
-URL:            https://github.com/bosmak/limusic/tree/feature/cast
+URL:            https://github.com/bosmak/limusic/tree/feature/cast-2.0
 # The package follows a development branch of the fork. The commit is
 # pinned so that a rebuild of the same SRPM always uses the same source.
 Source0:        https://github.com/bosmak/limusic/archive/%{commit}.tar.gz
@@ -49,7 +49,7 @@ Tauri. It talks to the internal API of YouTube directly and plays the
 audio through libmpv, so there is no browser runtime and no advertisement
 in the audio.
 
-This package builds the feature/cast branch of Gustavo Bosmak's fork.
+This package builds the feature/cast-2.0 branch of Gustavo Bosmak's fork.
 In addition to the upstream playback, lyrics and scrobbling features,
 it can send the current queue to Chromecast, Google Home and DLNA
 renderers found on the local network.
@@ -135,6 +135,9 @@ fi
 %{_datadir}/icons/hicolor/*/apps/limusic-fork.png
 
 %changelog
+* Sun Dec 27 2026 Gustavo Bosmak <gustavo.bosmak@gmail.com> - 1.4.0~rc.10-4
+- follow the feature/cast-2.0 branch instead of feature/cast
+
 * Fri Nov 20 2026 Gustavo Bosmak <gustavo.bosmak@gmail.com> - 1.4.0~rc.10-3
 - bump the release: the previous one was rebuilt with the application
   identity of the upstream limusic, and dnf does not see a rebuild with
