@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           limusic
-Version:        2.0.0
+Version:        2.0.1
 Release:        1%{?dist}
 Summary:        Desktop client for YouTube Music
 License:        GPL-3.0-or-later
@@ -119,6 +119,9 @@ fi
 %{_datadir}/icons/hicolor/*/apps/limusic-native.png
 
 %changelog
+* Sun Dec 27 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 2.0.1-1
+- update to 2.0.1
+
 * Sat Dec 26 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 2.0.0-1
 - update to 2.0.0
 
