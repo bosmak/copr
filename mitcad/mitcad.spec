@@ -17,7 +17,7 @@
 %global __provides_exclude ^%{mitcad_private_libs}$
 
 Name:           mitcad
-Version:        0.97.0
+Version:        0.98.0
 Release:        1%{?dist}
 Summary:        Parametric 3D CAD with a design history
 License:        MIT
@@ -197,6 +197,9 @@ fi
 %{_datadir}/thumbnailers/mitcad.thumbnailer
 
 %changelog
+* Mon Dec 28 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.98.0-1
+- update to 0.98.0
+
 * Sat Dec 26 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.97.0-1
 - update to 0.97.0
 
