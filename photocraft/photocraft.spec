@@ -5,7 +5,7 @@
 %global __strip /bin/true
 
 Name:           photocraft
-Version:        0.24.6
+Version:        0.25.0
 Release:        1%{?dist}
 Summary:        Open-source image editor with familiar, professional tools
 License:        MIT OR Apache-2.0
@@ -126,6 +126,7 @@ install -Dm644 payload/usr/share/man/man1/photocraft-cli-convert.1 %{buildroot}%
 install -Dm644 payload/usr/share/man/man1/photocraft-cli-droplet.1 %{buildroot}%{_mandir}/man1/photocraft-cli-droplet.1
 install -Dm644 payload/usr/share/man/man1/photocraft-cli-info.1 %{buildroot}%{_mandir}/man1/photocraft-cli-info.1
 install -Dm644 payload/usr/share/man/man1/photocraft-cli-mcp.1 %{buildroot}%{_mandir}/man1/photocraft-cli-mcp.1
+install -Dm644 payload/usr/share/man/man1/photocraft-cli-perf-report.1 %{buildroot}%{_mandir}/man1/photocraft-cli-perf-report.1
 install -Dm644 payload/usr/share/man/man1/photocraft-cli-run.1 %{buildroot}%{_mandir}/man1/photocraft-cli-run.1
 install -Dm644 payload/usr/share/man/man1/photocraft-cli-serve.1 %{buildroot}%{_mandir}/man1/photocraft-cli-serve.1
 install -Dm644 payload/usr/share/man/man1/photocraft-cli.1 %{buildroot}%{_mandir}/man1/photocraft-cli.1
@@ -179,6 +180,7 @@ fi
 %{_mandir}/man1/photocraft-cli-droplet.1*
 %{_mandir}/man1/photocraft-cli-info.1*
 %{_mandir}/man1/photocraft-cli-mcp.1*
+%{_mandir}/man1/photocraft-cli-perf-report.1*
 %{_mandir}/man1/photocraft-cli-run.1*
 %{_mandir}/man1/photocraft-cli-serve.1*
 %{_mandir}/man1/photocraft-cli.1*
@@ -187,6 +189,9 @@ fi
 %{_datadir}/zsh/site-functions/_photocraft-cli
 
 %changelog
+* Tue Dec 29 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.25.0-1
+- update to 0.25.0
+
 * Fri Dec 11 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 0.24.6-1
 - update to 0.24.6
 
