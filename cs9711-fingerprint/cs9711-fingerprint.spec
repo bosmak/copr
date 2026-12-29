@@ -4,7 +4,7 @@
 # build-in-container
 
 Name:           cs9711-fingerprint
-Version:        2.2.4
+Version:        2.3.3
 Release:        1%{?dist}
 Summary:        Driver and manager for the Chipsailing CS9711 fingerprint scanner
 License:        LGPL-2.1-or-later AND MIT
@@ -285,5 +285,8 @@ fi
 /usr/local/lib64/libfprint-2.so.2.0.0
 
 %changelog
+* Tue Dec 29 2026 github-actions[bot] <github-actions[bot]@users.noreply.github.com> - 2.3.3-1
+- update to 2.3.3
+
 * Thu Nov 12 2026 Gustavo Bosmak <gustavo.bosmak@gmail.com> - 2.2.4-1
 - initial COPR package
